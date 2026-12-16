@@ -1,6 +1,6 @@
 Сборка:  ./gradlew clean build --no-configuration-cache
 Создание jar: ./gradlew clean shadowJar --no-configuration-cache
-Запуск:  java.jar password-manager-1.0-all.jar либо ./gradlew run --no-configuration-cache
+Запуск:  java -jar password-manager-1.0-all.jar либо ./gradlew run --no-configuration-cache
 Тесты: ./gradlew test --no-configuration-cache
 HTML - отчет о тестах: build/reports/tests/test/index.html
 Создание документации: ./gradlew javadoc --no-configuration-cache
