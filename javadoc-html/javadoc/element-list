@@ -1,0 +1,6 @@
+passwordmanager
+passwordmanager.crypto
+passwordmanager.keystore
+passwordmanager.model
+passwordmanager.service
+passwordmanager.ui

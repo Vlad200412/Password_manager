@@ -1,0 +1,57 @@
+plugins
+{
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'com.gradleup.shadow' version '9.3.2'
+}
+
+group = 'passwordmanager'
+version = '1.0'
+
+repositories
+{
+    mavenCentral()
+}
+
+dependencies
+{
+    implementation 'org.xerial:sqlite-jdbc:3.54.1.0'
+    implementation 'org.apache.logging.log4j:log4j-api:2.22.1'
+    implementation 'org.apache.logging.log4j:log4j-core:2.22.1'
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+javafx
+{
+    version = "21"
+    modules = [ 'javafx.controls', 'javafx.fxml' ]
+}
+
+application
+{
+    mainClass = 'passwordmanager.Main'
+}
+
+test
+{
+    useJUnitPlatform()
+}
+
+shadowJar
+{
+    archiveBaseName = 'password-manager'
+    archiveClassifier = 'all'
+    mergeServiceFiles()
+    manifest
+    {
+        attributes 'Main-Class': 'passwordmanager.Main'
+    }
+}
+
+jar
+{
+    enabled = false
+}
